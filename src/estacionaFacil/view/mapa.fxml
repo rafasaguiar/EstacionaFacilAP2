@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="estacionaFacil.view.MapaView"
+      alignment="TOP_LEFT"
+      spacing="16.0"
+      prefWidth="1150.0"
+      prefHeight="760.0"
+      stylesheets="@estilo.css"
+      styleClass="root">
+
+    <padding>
+        <Insets top="24.0" right="28.0" bottom="24.0" left="28.0" />
+    </padding>
+
+    <VBox spacing="6.0">
+
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+
+            <ImageView fitWidth="44.0"
+                       fitHeight="44.0"
+                       pickOnBounds="true"
+                       preserveRatio="true">
+                <image>
+                    <Image url="@../recursos/icones/ic_vagas_escuro.png" />
+                </image>
+            </ImageView>
+
+            <Label text="Mapa de vagas"
+                   styleClass="page-title" />
+
+        </HBox>
+
+        <Label text="Disposição e disponibilidade das 60 vagas"
+               styleClass="page-subtitle" />
+
+    </VBox>
+
+    <VBox spacing="14.0"
+          VBox.vgrow="ALWAYS"
+          styleClass="card">
+
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+
+            <Label text="Categoria:"
+                   styleClass="filter-label" />
+
+            <ComboBox fx:id="filtroCategoria"
+                      prefWidth="150.0"
+                      onAction="#aplicarFiltros"
+                      styleClass="filter-combo" />
+
+            <Label text="Status:"
+                   styleClass="filter-label" />
+
+            <ComboBox fx:id="filtroStatus"
+                      prefWidth="145.0"
+                      onAction="#aplicarFiltros"
+                      styleClass="filter-combo" />
+
+            <Button text="Limpar"
+                    onAction="#limparFiltros"
+                    styleClass="secondary-button" />
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <Label text="Livre"
+                   styleClass="legenda-badge, livre" />
+
+            <Label text="Ocupada"
+                   styleClass="legenda-badge, ocupada" />
+
+            <Label text="Reservada"
+                   styleClass="legenda-badge, reservada" />
+
+            <Button text="Atualizar"
+                    onAction="#atualizar"
+                    styleClass="secondary-button" />
+
+        </HBox>
+
+        <ScrollPane fitToWidth="true"
+                    VBox.vgrow="ALWAYS"
+                    styleClass="scroll-mapa">
+
+            <content>
+
+                <TilePane fx:id="mapaVagas"
+                          hgap="10.0"
+                          vgap="10.0"
+                          prefColumns="10"
+                          prefTileWidth="88.0"
+                          prefTileHeight="64.0">
+
+                    <padding>
+                        <Insets top="10.0"
+                                right="10.0"
+                                bottom="10.0"
+                                left="10.0" />
+                    </padding>
+
+                </TilePane>
+
+            </content>
+
+        </ScrollPane>
+
+    </VBox>
+
+</VBox>

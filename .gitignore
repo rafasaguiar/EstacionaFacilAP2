@@ -1,0 +1,8 @@
+
+/build/
+/dist/
+/bin/
+/dados/
+/nbproject/private/
+*.class
+*.ser

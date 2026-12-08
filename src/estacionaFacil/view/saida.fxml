@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="estacionaFacil.view.SaidaView"
+      spacing="18.0"
+      prefWidth="1150.0"
+      prefHeight="760.0"
+      stylesheets="@estilo.css"
+      styleClass="root">
+
+    <padding>
+        <Insets top="24" right="28" bottom="24" left="28"/>
+    </padding>
+
+    <VBox spacing="6">
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+
+            <ImageView fitWidth="44.0"
+                       fitHeight="44.0"
+                       pickOnBounds="true"
+                       preserveRatio="true">
+                <image>
+                    <Image url="@../recursos/icones/ic_saida_escuro.png"/>
+                </image>
+            </ImageView>
+
+            <Label text="Registrar saída"
+                   styleClass="page-title"/>
+
+        </HBox>
+
+        <Label text="Localize o veículo e finalize sua estadia"
+               styleClass="page-subtitle"/>
+
+    </VBox>
+
+    <HBox spacing="18" alignment="TOP_LEFT">
+
+        <VBox spacing="14"
+              prefWidth="360"
+              maxWidth="Infinity"
+              HBox.hgrow="ALWAYS"
+              styleClass="card">
+
+            <Label text="Identificação do veículo"
+                   styleClass="card-title"/>
+
+            <Separator/>
+
+            <Label text="Placa ou código"
+                   styleClass="filter-label"/>
+
+            <ComboBox fx:id="saidaPlaca"
+                      editable="true"
+                      promptText="Selecione ou digite a placa/código"
+                      prefHeight="40"
+                      maxWidth="Infinity"/>
+
+            <Button text="Buscar veículo"
+                    onAction="#buscarVeiculo"
+                    maxWidth="Infinity"
+                    styleClass="primary-button"/>
+
+            <Button text="Finalizar estadia"
+                    onAction="#registrarSaida"
+                    maxWidth="Infinity"
+                    styleClass="success-button"/>
+
+            <Button text="Limpar"
+                    onAction="#limpar"
+                    maxWidth="Infinity"
+                    styleClass="secondary-button"/>
+
+            <Separator/>
+
+            <Label text="Selecione um veículo estacionado na lista ou digite a placa/código para consultar."
+                   wrapText="true"
+                   styleClass="page-subtitle"/>
+
+            <Label text="O valor total será calculado automaticamente ao finalizar a estadia."
+                   wrapText="true"
+                   styleClass="page-subtitle"/>
+
+        </VBox>
+
+        <VBox spacing="14"
+              prefWidth="580"
+              maxWidth="Infinity"
+              HBox.hgrow="ALWAYS"
+              styleClass="card">
+
+            <Label text="Informações da estadia"
+                   styleClass="card-title"/>
+
+            <Separator/>
+
+            <HBox spacing="24">
+
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+
+                    <Label text="Identificação"
+                           styleClass="page-subtitle"/>
+
+                    <Label fx:id="lblIdentificacao"
+                           text="—"
+                           styleClass="card-title"/>
+
+                </VBox>
+
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+
+                    <Label text="Categoria"
+                           styleClass="page-subtitle"/>
+
+                    <Label fx:id="lblCategoria"
+                           text="—"
+                           styleClass="card-title"/>
+
+                </VBox>
+
+            </HBox>
+
+            <HBox spacing="24">
+
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+
+                    <Label text="Número da vaga"
+                           styleClass="page-subtitle"/>
+
+                    <Label fx:id="lblVaga"
+                           text="—"
+                           styleClass="card-title"/>
+
+                </VBox>
+
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+
+                    <Label text="Horário de entrada"
+                           styleClass="page-subtitle"/>
+
+                    <Label fx:id="lblEntrada"
+                           text="—"
+                           styleClass="card-title"/>
+
+                </VBox>
+
+            </HBox>
+
+            <Separator/>
+
+            <Label text="Situação da estadia"
+                   styleClass="page-subtitle"/>
+
+            <Label fx:id="lblStatus"
+                   text="Aguardando consulta"
+                   style="-fx-font-size: 16px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #334155;"/>
+
+            <VBox spacing="8"
+                  style="-fx-background-color: #F0FDF4;
+                         -fx-background-radius: 8;
+                         -fx-border-color: #BBF7D0;
+                         -fx-border-radius: 8;
+                         -fx-padding: 20;">
+
+                <Label text="Valor total da estadia"
+                       style="-fx-font-size: 14px;
+                              -fx-text-fill: #166534;"/>
+
+                <Label fx:id="lblValor"
+                       text="—"
+                       style="-fx-font-size: 36px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #16A34A;"/>
+
+                <Label text="Calculado conforme a categoria e o tempo de permanência."
+                       wrapText="true"
+                       styleClass="page-subtitle"/>
+
+            </VBox>
+
+        </VBox>
+
+    </HBox>
+
+</VBox>

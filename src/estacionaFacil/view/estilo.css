@@ -1,0 +1,246 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-background-color: #F1F5F9;
+}
+
+.sidebar {
+    -fx-background-color: #142438;
+}
+
+.brand {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 8 0;
+}
+
+.menu-button {
+    -fx-background-color: #24384E;
+    -fx-text-fill: white;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12;
+    -fx-background-radius: 6;
+}
+
+.menu-button:hover,
+.menu-button-active {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12;
+    -fx-background-radius: 6;
+    -fx-font-weight: bold;
+}
+
+.heading {
+    -fx-font-size: 18px;
+    -fx-padding: 14 20 14 20;
+}
+
+.page-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+}
+
+.page-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #64748B;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-padding: 16;
+}
+
+.card-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+    -fx-padding: 0 0 4 0;
+}
+
+.metric {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.primary-button {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 16 10 16;
+    -fx-background-radius: 6;
+}
+
+.primary-button:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.success-button {
+    -fx-background-color: #16A34A;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 16 10 16;
+    -fx-background-radius: 6;
+}
+
+.success-button:hover {
+    -fx-background-color: #15803D;
+}
+
+.danger-button {
+    -fx-background-color: #DC2626;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 16 10 16;
+    -fx-background-radius: 6;
+}
+
+.danger-button:hover {
+    -fx-background-color: #B91C1C;
+}
+
+.secondary-button {
+    -fx-background-color: #E2E8F0;
+    -fx-text-fill: #1E293B;
+    -fx-padding: 6 12 6 12;
+    -fx-background-radius: 6;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #CBD5E1;
+}
+
+.livre {
+    -fx-background-color: #DCFCE7;
+    -fx-text-fill: #166534;
+}
+
+.ocupada {
+    -fx-background-color: #FEE2E2;
+    -fx-text-fill: #991B1B;
+}
+
+.reservada {
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #92400E;
+}
+
+.livre, .ocupada, .reservada {
+    -fx-background-radius: 6;
+    -fx-font-weight: bold;
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 6;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #F8FAFC;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.table-row-cell {
+    -fx-cell-size: 38px;
+}
+
+.status-badge {
+    -fx-padding: 3 10 3 10;
+    -fx-background-radius: 12;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.status-pendente {
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #92400E;
+}
+
+.status-confirmada {
+    -fx-background-color: #DCFCE7;
+    -fx-text-fill: #166534;
+}
+
+.status-cancelada {
+    -fx-background-color: #FEE2E2;
+    -fx-text-fill: #991B1B;
+}
+
+.status-expirada {
+    -fx-background-color: #EDE9FE;
+    -fx-text-fill: #6D28D9;
+}
+
+.button {
+    -fx-cursor: hand;
+}
+
+.filter-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #475569;
+}
+
+.filter-combo {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 13px;
+}
+
+.scroll-mapa {
+    -fx-background-color: #F8FAFC;
+    -fx-background: #F8FAFC;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.vaga-tile {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-width: 1.5;
+}
+
+.legenda-badge {
+    -fx-padding: 4 10 4 10;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.vaga-tile.livre,
+.legenda-badge.livre {
+    -fx-background-color: #DCFCE7;
+    -fx-text-fill: #166534;
+    -fx-border-color: #22C55E;
+}
+
+.vaga-tile.ocupada,
+.legenda-badge.ocupada {
+    -fx-background-color: #FEE2E2;
+    -fx-text-fill: #991B1B;
+    -fx-border-color: #EF4444;
+}
+
+.vaga-tile.reservada,
+.legenda-badge.reservada {
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #92400E;
+    -fx-border-color: #F59E0B;
+}

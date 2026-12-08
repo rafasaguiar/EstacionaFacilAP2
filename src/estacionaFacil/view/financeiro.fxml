@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="estacionaFacil.view.FinanceiroView"
+      prefWidth="1150" prefHeight="760" spacing="16"
+      stylesheets="@estilo.css" styleClass="root">
+
+    <padding>
+        <Insets top="24" right="28" bottom="24" left="28"/>
+    </padding>
+
+    <VBox spacing="6">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <ImageView fitWidth="44" fitHeight="44" preserveRatio="true">
+                <image>
+                    <Image url="@../recursos/icones/ic_financeiro_escuro.png"/>
+                </image>
+            </ImageView>
+            <Label text="Financeiro" styleClass="page-title"/>
+        </HBox>
+        <Label text="Consulte o faturamento das estadias finalizadas por dia ou mês"
+               styleClass="page-subtitle"/>
+    </VBox>
+
+    <VBox spacing="10" styleClass="card">
+        <Label text="Período de consulta" styleClass="card-title"/>
+        <HBox alignment="BOTTOM_LEFT" spacing="12">
+            <VBox spacing="6">
+                <Label text="Tipo de consulta" styleClass="filter-label"/>
+                <ComboBox fx:id="periodoConsulta" prefWidth="150" prefHeight="34"
+                          styleClass="filter-combo" onAction="#atualizar"/>
+            </VBox>
+            <VBox spacing="6">
+                <Label text="Data de referência" styleClass="filter-label"/>
+                <DatePicker fx:id="dataConsulta" editable="false" prefWidth="180"
+                            prefHeight="34" onAction="#atualizar"/>
+            </VBox>
+            <Button text="Consultar" onAction="#atualizar" styleClass="primary-button"/>
+            <Button text="Hoje" onAction="#consultarHoje" styleClass="secondary-button"
+                    prefHeight="34"/>
+            <Region HBox.hgrow="ALWAYS"/>
+        </HBox>
+        <Label text="Na consulta mensal, selecione qualquer data do mês desejado."
+               wrapText="true" styleClass="page-subtitle"/>
+    </VBox>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label fx:id="lblPeriodo" styleClass="card-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="lblSituacao" styleClass="page-subtitle"/>
+    </HBox>
+
+    <HBox spacing="16">
+        <VBox spacing="8" prefWidth="330" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+              styleClass="card">
+            <Label text="Faturamento acumulado" styleClass="page-subtitle"/>
+            <Label fx:id="lblTotal" text="R$ 0,00" styleClass="metric"
+                   style="-fx-text-fill: #16A34A;"/>
+        </VBox>
+        <VBox spacing="8" prefWidth="240" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+              styleClass="card">
+            <Label text="Estadias finalizadas" styleClass="page-subtitle"/>
+            <Label fx:id="lblQuantidade" text="0" styleClass="metric"/>
+        </VBox>
+        <VBox spacing="8" prefWidth="270" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+              styleClass="card">
+            <Label text="Ticket médio" styleClass="page-subtitle"/>
+            <Label fx:id="lblTicketMedio" text="R$ 0,00" styleClass="metric"
+                   style="-fx-text-fill: #2563EB;"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="12" styleClass="card" VBox.vgrow="ALWAYS">
+        <Label text="Faturamento por categoria" styleClass="card-title"/>
+        <GridPane hgap="20" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="40" hgrow="ALWAYS"/>
+                <ColumnConstraints percentWidth="30" hgrow="ALWAYS" halignment="CENTER"/>
+                <ColumnConstraints percentWidth="30" hgrow="ALWAYS" halignment="RIGHT"/>
+            </columnConstraints>
+
+            <Label text="Categoria" styleClass="filter-label" GridPane.rowIndex="0"
+                   GridPane.columnIndex="0"/>
+            <Label text="Estadias finalizadas" styleClass="filter-label" GridPane.rowIndex="0"
+                   GridPane.columnIndex="1"/>
+            <Label text="Valor" styleClass="filter-label" GridPane.rowIndex="0"
+                   GridPane.columnIndex="2"/>
+
+            <Label text="Carros" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Label fx:id="qtdCarros" text="0" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label fx:id="valorCarros" text="R$ 0,00"
+                   style="-fx-font-weight: bold; -fx-text-fill: #166534;"
+                   GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+
+            <Label text="Motos" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Label fx:id="qtdMotos" text="0" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label fx:id="valorMotos" text="R$ 0,00"
+                   style="-fx-font-weight: bold; -fx-text-fill: #166534;"
+                   GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+
+            <Label text="Vans" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <Label fx:id="qtdVans" text="0" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            <Label fx:id="valorVans" text="R$ 0,00"
+                   style="-fx-font-weight: bold; -fx-text-fill: #166534;"
+                   GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+
+            <Label text="Caminhões" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <Label fx:id="qtdCaminhoes" text="0" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            <Label fx:id="valorCaminhoes" text="R$ 0,00"
+                   style="-fx-font-weight: bold; -fx-text-fill: #166534;"
+                   GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+
+            <Label text="Bicicletas" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <Label fx:id="qtdBicicletas" text="0" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            <Label fx:id="valorBicicletas" text="R$ 0,00"
+                   style="-fx-font-weight: bold; -fx-text-fill: #166534;"
+                   GridPane.rowIndex="5" GridPane.columnIndex="2"/>
+
+            <Label text="Ônibus" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+            <Label fx:id="qtdOnibus" text="0" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+            <Label fx:id="valorOnibus" text="R$ 0,00"
+                   style="-fx-font-weight: bold; -fx-text-fill: #166534;"
+                   GridPane.rowIndex="6" GridPane.columnIndex="2"/>
+        </GridPane>
+        <Separator/>
+        <Label text="Valores pela data de saída. Não inclui estadias ativas nem reservas."
+               styleClass="page-subtitle" wrapText="true"/>
+    </VBox>
+</VBox>

@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" spacing="18.0" style="-fx-background-color: #F1F5F9;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="estacionaFacil.view.EntradaView">
+   <padding>
+      <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+   </padding>
+   <children>
+      <HBox alignment="CENTER_LEFT" spacing="12.0">
+         <children>
+            <ImageView fitHeight="45.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../recursos/icones/ic_entrada_escuro.png" />
+               </image>
+            </ImageView>
+            <Label text="Registrar entrada" textFill="#0f172a">
+               <font>
+                  <Font name="System Bold" size="26.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+      <Label text="Cadastrar veículo e iniciar estadia" textFill="#64748b">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <Region prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+      <HBox prefHeight="100.0" prefWidth="200.0" spacing="16.0">
+         <children>
+            <VBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 8;" HBox.hgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <Label text="Dados do veículo">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <Label text="Categoria" />
+                  <ComboBox fx:id="entradaCategoria" maxWidth="1.7976931348623157E308" minHeight="36.0" onAction="#aoSelecionarCategoria" />
+                  <Label text="Identificação / Placa" />
+                  <TextField fx:id="entradaPlaca" minHeight="36.0" promptText="ABC1D23" />
+                  <Label text="Modelo" />
+                  <TextField fx:id="entradaModelo" minHeight="36.0" promptText="Chevrolet Onix" />
+                  <Label text="Cor" />
+                  <TextField fx:id="entradaCor" minHeight="36.0" promptText="Branco" />
+                  <HBox prefHeight="100.0" prefWidth="200.0" spacing="12.0">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#registrarEntrada" style="-fx-background-color: #2563EB; -fx-background-radius: 6;" text="Registrar entrada" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                           <padding>
+                              <Insets bottom="10.0" left="18.0" right="18.0" top="10.0" />
+                           </padding>
+                        </Button>
+                        <Button mnemonicParsing="false" onAction="#limparCampos" style="-fx-background-color: #E2E8F0; -fx-background-radius: 6;" text="Limpar" textFill="#1e293b">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                           <padding>
+                              <Insets bottom="10.0" left="18.0" right="18.0" top="10.0" />
+                           </padding>
+                        </Button>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="12.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox prefHeight="200.0" prefWidth="380.0" spacing="16.0" HBox.hgrow="NEVER">
+               <children>
+                  <VBox prefWidth="100.0" spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 8;" VBox.vgrow="ALWAYS">
+                     <padding>
+                        <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                     </padding>
+                     <children>
+                        <Label text="Disponibilidade por categoria">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <GridPane hgap="10.0" vgap="10.0">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="50.0" prefWidth="100.0" />
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="50.0" prefWidth="100.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints vgrow="ALWAYS" />
+                              <RowConstraints vgrow="ALWAYS" />
+                              <RowConstraints vgrow="ALWAYS" />
+                           </rowConstraints>
+                           <children>
+                              <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="2.0" style="-fx-background-color: #F8FAFC; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;">
+                                 <padding>
+                                    <Insets bottom="6.0" left="8.0" right="8.0" top="6.0" />
+                                 </padding>
+                                 <children>
+                                    <Label text="Carros" textFill="#64748b">
+                                       <font>
+                                          <Font size="13.0" />
+                                       </font>
+                                    </Label>
+                                    <Label fx:id="catCarros" text="0" textFill="#0f172a">
+                                       <font>
+                                          <Font name="System Bold" size="22.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="2.0" style="-fx-background-color: #F8FAFC; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;" GridPane.columnIndex="1">
+                                 <padding>
+                                    <Insets bottom="6.0" left="8.0" right="8.0" top="6.0" />
+                                 </padding>
+                                 <children>
+                                    <Label text="Motos" textFill="#64748b">
+                                       <font>
+                                          <Font size="13.0" />
+                                       </font>
+                                    </Label>
+                                    <Label fx:id="catMotos" text="0" textFill="#0f172a">
+                                       <font>
+                                          <Font name="System Bold" size="22.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" prefWidth="100.0" spacing="2.0" style="-fx-background-color: #F8FAFC; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS">
+                                 <padding>
+                                    <Insets bottom="6.0" left="8.0" right="8.0" top="6.0" />
+                                 </padding>
+                                 <children>
+                                    <Label text="Vans" textFill="#64748b">
+                                       <font>
+                                          <Font size="13.0" />
+                                       </font>
+                                    </Label>
+                                    <Label fx:id="catVans" text="0" textFill="#0f172a">
+                                       <font>
+                                          <Font name="System Bold" size="22.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="2.0" style="-fx-background-color: #F8FAFC; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                 <padding>
+                                    <Insets bottom="6.0" left="8.0" right="8.0" top="6.0" />
+                                 </padding>
+                                 <children>
+                                    <Label text="Caminhões" textFill="#64748b">
+                                       <font>
+                                          <Font size="13.0" />
+                                       </font>
+                                    </Label>
+                                    <Label fx:id="catCaminhoes" text="0" textFill="#0f172a">
+                                       <font>
+                                          <Font name="System Bold" size="22.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="2.0" style="-fx-background-color: #F8FAFC; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;" GridPane.rowIndex="2">
+                                 <padding>
+                                    <Insets bottom="6.0" left="8.0" right="8.0" top="6.0" />
+                                 </padding>
+                                 <children>
+                                    <Label text="Bicicletas" textFill="#64748b">
+                                       <font>
+                                          <Font size="13.0" />
+                                       </font>
+                                    </Label>
+                                    <Label fx:id="catBicicletas" text="0" textFill="#0f172a">
+                                       <font>
+                                          <Font name="System Bold" size="22.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="2.0" style="-fx-background-color: #F8FAFC; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                 <padding>
+                                    <Insets bottom="6.0" left="8.0" right="8.0" top="6.0" />
+                                 </padding>
+                                 <children>
+                                    <Label text="Ônibus" textFill="#64748b">
+                                       <font>
+                                          <Font size="13.0" />
+                                       </font>
+                                    </Label>
+                                    <Label fx:id="catOnibus" text="0" textFill="#0f172a">
+                                       <font>
+                                          <Font name="System Bold" size="22.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </GridPane>
+                     </children>
+                  </VBox>
+                  <VBox prefWidth="100.0" spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 8;" VBox.vgrow="NEVER">
+                     <padding>
+                        <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                     </padding>
+                     <children>
+                        <Label text="Prévia">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label text="Tarifa/hora:" />
+                        <Label fx:id="lblPrevTarifa" text="R$ 6,00" textFill="#2563eb">
+                           <font>
+                              <Font name="System Bold" size="28.0" />
+                           </font>
+                        </Label>
+                        <Label text="A primeira vaga livre será atribuída automaticamente." wrapText="true" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <Region prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+   </children>
+</VBox>
